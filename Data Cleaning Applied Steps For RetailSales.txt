@@ -1,0 +1,48 @@
+applied steps for FactSales table: 
+let
+  Source = Csv.Document(File.Contents("D:\Mawada's SIS\Mawada's Powerbi\Retail-Sales\Retail_Sales_Flat.csv"), [Delimiter = ",", Columns = 32, QuoteStyle = QuoteStyle.None]),
+  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"OrderID", type text}, {"OrderDate", type date}, {"ShipDate", type date}, {"ShipMode", type text}, {"PaymentMethod", type text}, {"CustomerID", type text}, {"CustomerName", type text}, {"Gender", type text}, {"AgeGroup", type text}, {"Segment", type text}, {"CustomerCity", type text}, {"CustomerGovernorate", type text}, {"CustomerRegion", type text}, {"ProductID", type text}, {"ProductName", type text}, {"Brand", type text}, {"Subcategory", type text}, {"Category", type text}, {"UnitCost", type number}, {"ListPrice", Int64.Type}, {"StoreID", type text}, {"StoreName", type text}, {"StoreType", type text}, {"StoreCity", type text}, {"StoreGovernorate", type text}, {"StoreRegion", type text}, {"Quantity", Int64.Type}, {"UnitPrice", Int64.Type}, {"Discount", type number}, {"SalesAmount", type number}, {"TotalCost", type number}, {"Profit", type number}}),
+    #"Removed Columns" = Table.RemoveColumns(#"Changed column type",{"CustomerName", "Gender", "AgeGroup", "Segment", "CustomerCity", "CustomerGovernorate", "CustomerRegion", "ProductName", "Brand", "Subcategory", "Category", "UnitCost", "ListPrice", "StoreName", "StoreType", "StoreCity", "StoreGovernorate", "StoreRegion"}),
+    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"OrderID"})
+in
+  #"Removed Duplicates"
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+applied steps for dim product table: 
+let
+  Source = Csv.Document(File.Contents("D:\Mawada's SIS\Mawada's Powerbi\Retail-Sales\Retail_Sales_Flat.csv"), [Delimiter = ",", Columns = 32, QuoteStyle = QuoteStyle.None]),
+  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"OrderID", type text}, {"OrderDate", type date}, {"ShipDate", type date}, {"ShipMode", type text}, {"PaymentMethod", type text}, {"CustomerID", type text}, {"CustomerName", type text}, {"Gender", type text}, {"AgeGroup", type text}, {"Segment", type text}, {"CustomerCity", type text}, {"CustomerGovernorate", type text}, {"CustomerRegion", type text}, {"ProductID", type text}, {"ProductName", type text}, {"Brand", type text}, {"Subcategory", type text}, {"Category", type text}, {"UnitCost", type number}, {"ListPrice", Int64.Type}, {"StoreID", type text}, {"StoreName", type text}, {"StoreType", type text}, {"StoreCity", type text}, {"StoreGovernorate", type text}, {"StoreRegion", type text}, {"Quantity", Int64.Type}, {"UnitPrice", Int64.Type}, {"Discount", type number}, {"SalesAmount", type number}, {"TotalCost", type number}, {"Profit", type number}}),
+    #"Removed Other Columns" = Table.SelectColumns(#"Changed column type",{"ProductID", "ProductName", "Brand", "Subcategory", "Category", "UnitCost", "ListPrice"}),
+    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"ProductID"}),
+    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"ProductID", Order.Ascending}}),
+    #"Changed Type" = Table.TransformColumnTypes(#"Sorted Rows",{{"UnitCost", Currency.Type}})
+in
+  #"Changed Type"
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+applied steps for dim store table:
+let
+  Source = Csv.Document(File.Contents("D:\Mawada's SIS\Mawada's Powerbi\Retail-Sales\Retail_Sales_Flat.csv"), [Delimiter = ",", Columns = 32, QuoteStyle = QuoteStyle.None]),
+  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"OrderID", type text}, {"OrderDate", type date}, {"ShipDate", type date}, {"ShipMode", type text}, {"PaymentMethod", type text}, {"CustomerID", type text}, {"CustomerName", type text}, {"Gender", type text}, {"AgeGroup", type text}, {"Segment", type text}, {"CustomerCity", type text}, {"CustomerGovernorate", type text}, {"CustomerRegion", type text}, {"ProductID", type text}, {"ProductName", type text}, {"Brand", type text}, {"Subcategory", type text}, {"Category", type text}, {"UnitCost", type number}, {"ListPrice", Int64.Type}, {"StoreID", type text}, {"StoreName", type text}, {"StoreType", type text}, {"StoreCity", type text}, {"StoreGovernorate", type text}, {"StoreRegion", type text}, {"Quantity", Int64.Type}, {"UnitPrice", Int64.Type}, {"Discount", type number}, {"SalesAmount", type number}, {"TotalCost", type number}, {"Profit", type number}}),
+    #"Removed Other Columns" = Table.SelectColumns(#"Changed column type",{"StoreID", "StoreName", "StoreType", "StoreCity", "StoreGovernorate", "StoreRegion"}),
+    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"StoreID"}),
+    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"StoreID", Order.Ascending}})
+in
+  #"Sorted Rows"
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+applied steps for dim customer table: 
+let
+  Source = Csv.Document(File.Contents("D:\Mawada's SIS\Mawada's Powerbi\Retail-Sales\Retail_Sales_Flat.csv"), [Delimiter = ",", Columns = 32, QuoteStyle = QuoteStyle.None]),
+  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"OrderID", type text}, {"OrderDate", type date}, {"ShipDate", type date}, {"ShipMode", type text}, {"PaymentMethod", type text}, {"CustomerID", type text}, {"CustomerName", type text}, {"Gender", type text}, {"AgeGroup", type text}, {"Segment", type text}, {"CustomerCity", type text}, {"CustomerGovernorate", type text}, {"CustomerRegion", type text}, {"ProductID", type text}, {"ProductName", type text}, {"Brand", type text}, {"Subcategory", type text}, {"Category", type text}, {"UnitCost", type number}, {"ListPrice", Int64.Type}, {"StoreID", type text}, {"StoreName", type text}, {"StoreType", type text}, {"StoreCity", type text}, {"StoreGovernorate", type text}, {"StoreRegion", type text}, {"Quantity", Int64.Type}, {"UnitPrice", Int64.Type}, {"Discount", type number}, {"SalesAmount", type number}, {"TotalCost", type number}, {"Profit", type number}}),
+    #"Removed Other Columns" = Table.SelectColumns(#"Changed column type",{"CustomerID", "CustomerName", "Gender", "AgeGroup", "Segment", "CustomerCity", "CustomerGovernorate", "CustomerRegion"}),
+    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"CustomerID"}),
+    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"CustomerID", Order.Ascending}})
+in
+  #"Sorted Rows"
